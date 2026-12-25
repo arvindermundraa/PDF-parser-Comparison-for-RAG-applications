@@ -30,8 +30,12 @@ U.S. government publication). Apple Silicon laptop, CPU only, Python 3.12. Full 
 | Docling | 167 | 0.333 | 0.583 | 0.583 | 0.431 |
 | Unstructured (`fast`) | 123 | 0.250 | 0.500 | 0.583 | 0.368 |
 
+The PyMuPDF row matches version 2.1. Version 2.3 extracts slightly different text and scores higher on
+the same questions: hit@1 0.667, hit@3 0.667, hit@5 0.917, MRR 0.729. The other rows and the ranking stay
+the same. `requirements-dev.txt` does not pin the version, so a new install gives the newer scores.
+
 What this shows, and what it does not:
-- On this born-digital PDF, PyMuPDF was as fast as anything and gave the best retrieval. Docling
+- On this born-digital PDF, PyMuPDF was nearly as fast as Unstructured and gave the best retrieval. Docling
   took about 6 times longer; its markdown tables are cleaner to read but did not retrieve better here.
 - Unstructured's `fast` strategy reads the text layer only, so it reports no tables or images. Its
   `hi_res` strategy does, but needs poppler and tesseract installed.
